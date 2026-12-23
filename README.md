@@ -1,47 +1,65 @@
-🏎️ Car OBD Data Analysis
+# 🏎️ Telemetry Dash
 
-A small Python tool that records engine speed from my car’s OBD-II diagnostics port and lets me compare drives on a graph.
-📋 About This Project
-I started this project to learn how to work with real vehicle data. My first question was simple: how does engine speed change over the course of a drive? I’m building the tool one step at a time, starting with RPM (engine revolutions per minute).
-✨ What It Does Right Now
-Records RPM from the car and saves each session as a separate CSV file.
-Plots a session with elapsed time on the horizontal axis and a dashed red line showing the average.
-Compares drives by overlaying their readings, with each session starting at zero seconds.
-Calculates basic statistics through the Python function `summary()` in `analysis.py`: mean, minimum and maximum for each available metric.
-The logger currently records RPM. If you already have a CSV with a `boost_kpa` column, the analysis and plotting tools can also use those boost pressure readings.
-🔧 What You Need
-Python 3.9 or newer and the three packages below.
-For live recording: a vehicle that supports OBD-II engine RPM readings and a compatible OBD-II adapter, such as an ELM327 connected to your computer.
-For reviewing a session: a CSV with `time_s` and `rpm` is enough. You can do this with the adapter unplugged.
-From the folder containing `main.py`, install the packages:
-```bash
-python -m pip install obd pandas matplotlib
+Collect, analyze and visualize car data through the OBD-II port.
+
+## 📋 About This Project
+
+I'm a student who got hooked on the world of engines, and I'm building this in my spare time to understand how my car behaves. I have little experience in this field, so I'm learning as I go.
+
+**This project is developed with the assistance of AI.**
+
+## 🧩 Architecture
+
+Telemetry Dash has a **mixed Python + C# architecture**. This README covers the **Python part only**, which handles data logging, analysis and plotting.
+
+## 🚗 Test Setup
+
+- Fiat Grande Punto 1.3 Multijet (2005)
+- ELM327 USB adapter
+- Windows
+
+## ✨ Features (Python part)
+
+> ⚠️ Not yet tested on the car.
+
+- Logs engine RPM to a CSV file, one file per session (`data/session_YYYYMMDD_HHMMSS.csv`)
+- Computes average, minimum and maximum
+- Plots RPM over time, with an average line
+- Compares two sessions
+- Lists the PIDs supported by the car
+
+## 🚀 Getting Started
+
+1. Install the dependencies:
 ```
-🚀 How to Use It
-Start the tool from your terminal:
-```bash
-   python main.py
-   ```
-Record a session. Connect the adapter, then type `log` at the program’s prompt. Press Ctrl+C to finish recording and return to the prompt. The logger prints the path to your CSV under `data/`. Each row contains the elapsed time in seconds and the engine speed in RPM.
-Plot a session. At the same prompt, type `graph` followed by the path printed by the logger. For example:
-```text
-   graph data/session_20261223_093000.csv
-   ```
-Compare two sessions. Replace these example paths with your own:
-```text
-   compare data/session_20261223_093000.csv data/session_20261223_101500.csv
-   ```
-The graph lines up the recordings by elapsed time, so you can compare what the engine was doing, for example, ten seconds into each session.
-Adapter connection: The logger tries to find the port automatically. If you know the port, you can set it in `config.py` (for example, `PORT = "COM3"` on Windows).
-🧩 Project Structure
-File	What it does
-`main.py`	Runs the interactive prompt for recording, plotting and comparing sessions.
-`logger.py`	Connects to the adapter, reads RPM and writes timestamped CSV files.
-`analysis.py`	Loads session data with pandas and calculates summary statistics.
-`graph.py`	Draws single-session and comparison plots with Matplotlib.
-`config.py`	Sets the adapter port and the folder where recordings are saved.
-📅 What’s Next
-[ ] Build an initial telemetry dashboard.
-[ ] Use recorded sessions for a first look at vehicle performance.
-👤 Author
-Developed by @zPinguzz. This is a personal learning project in automotive telemetry and data analysis, built with AI assistance.
+pip install -r requirements.txt
+```
+2. Check the port and data folder settings in `config.py`.
+3. With the engine running, list the supported PIDs (saved to `pid_supportati.txt`):
+```
+python list_pids.py
+```
+4. Use `main.py` with one of these commands: `log`, `plot`, `compare`.
+
+## 🗂️ Project Structure (Python part)
+
+| File | What it does |
+|------|--------------|
+| `main.py` | Entry point: `log`, `plot`, `compare` |
+| `config.py` | Port and data folder |
+| `logger.py` | Reads RPM and saves it to CSV |
+| `analysis.py` | Loads CSV files and computes average/min/max |
+| `plots.py` | Session plot and two-session comparison |
+| `list_pids.py` | Lists the PIDs supported by the car |
+| `requirements.txt` | `obd`, `pandas`, `matplotlib` |
+
+## 🔄 Roadmap
+
+- [ ] First test on the car
+- [ ] Turbo boost pressure (`boost_kpa`), once the supported PIDs are known
+- [ ] Telemetry dashboard
+- [ ] Preliminary vehicle performance analysis
+
+## 👤 Author
+
+Developed by [@zPinguzz](https://github.com/zPinguzz) as a personal learning project.
