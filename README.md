@@ -1,4 +1,5 @@
 🏎️ Car OBD Data Analysis
+
 A small Python tool that records engine speed from my car’s OBD-II diagnostics port and lets me compare drives on a graph.
 📋 About This Project
 I started this project to learn how to work with real vehicle data. My first question was simple: how does engine speed change over the course of a drive? I’m building the tool one step at a time, starting with RPM (engine revolutions per minute).
